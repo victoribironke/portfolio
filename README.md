@@ -59,3 +59,5 @@ SPOTIFY_CLIENT_SECRET=
 | `bun run type-check` | TypeScript                    |
 | `bun run format`     | Prettier (with class sorting) |
 | `bun run check`      | Lint + type-check             |
+
+---
