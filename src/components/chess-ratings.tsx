@@ -16,8 +16,8 @@ const ChessRatings = async ({ size = "lg", className }: ChessRatingsProps) => {
         className={cn(
           "grid gap-x-[clamp(1rem,3vw,2.5rem)] gap-y-6",
           size === "lg"
-            ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-            : "grid-cols-3 sm:grid-cols-5",
+            ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+            : "grid-cols-3 sm:grid-cols-6",
         )}
       >
         {ratings.map(({ label, rating }) => (
