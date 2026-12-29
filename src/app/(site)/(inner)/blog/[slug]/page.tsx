@@ -8,7 +8,7 @@ import { PAGES, SITE } from "@/lib/constants";
 import { formatDate } from "@/lib/utils";
 import { getPostBySlug, getPosts } from "@/sanity/queries";
 
-export const revalidate = 43200;
+export const revalidate = 1800;
 
 /** Posts that get a live chess ratings block above the body. */
 const CHESS_POSTS = new Set(["my-chess-journey"]);
@@ -76,7 +76,7 @@ const Post = async ({ params }: PageProps<"/blog/[slug]">) => {
               {post.title}
             </h1>
             {post.description && (
-              <p className="max-w-[40rem] text-[clamp(1.1rem,1.5vw,1.45rem)] leading-snug text-pretty text-muted">
+              <p className="max-w-160 text-[clamp(1.1rem,1.5vw,1.45rem)] leading-snug text-pretty text-muted">
                 {post.description}
               </p>
             )}
@@ -86,7 +86,7 @@ const Post = async ({ params }: PageProps<"/blog/[slug]">) => {
             <ChessRatings size="sm" className="mb-12 border-y py-6" />
           )}
 
-          <div className="max-w-[40rem]">
+          <div className="max-w-160">
             <PortableTextRenderer body={post.body} />
           </div>
         </div>

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PAGES, SITE } from "@/lib/constants";
 import { getPosts } from "@/sanity/queries";
 
-export const revalidate = 43200;
+export const revalidate = 1800;
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   const posts = await getPosts();

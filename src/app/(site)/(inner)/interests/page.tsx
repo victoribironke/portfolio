@@ -6,7 +6,7 @@ import PageIntro from "@/components/page-intro";
 import { getRecentGames } from "@/lib/chess";
 import { PAGES, SITE } from "@/lib/constants";
 
-export const revalidate = 43200;
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "Interests",

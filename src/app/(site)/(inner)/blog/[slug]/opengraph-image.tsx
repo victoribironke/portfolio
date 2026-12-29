@@ -4,7 +4,7 @@ import { OG_SIZE, renderPostImage } from "@/lib/og";
 import { formatDate } from "@/lib/utils";
 import { getPostBySlug, getPosts } from "@/sanity/queries";
 
-export const revalidate = 43200;
+export const revalidate = 1800;
 
 export const alt = `A post by ${SITE.name}`;
 export const size = OG_SIZE;

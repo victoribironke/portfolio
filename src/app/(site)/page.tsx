@@ -7,7 +7,7 @@ import NowPlayingLine from "@/components/now-playing-line";
 import { getChessRatings, getRecentGames } from "@/lib/chess";
 import { PAGES, SOCIALS } from "@/lib/constants";
 
-export const revalidate = 43200;
+export const revalidate = 1800;
 
 const Home = async () => {
   const [[lastGame], ratings] = await Promise.all([
@@ -41,7 +41,7 @@ const Home = async () => {
         </header>
 
         <div className="grid items-end gap-x-[clamp(2rem,6vw,6rem)] gap-y-10 md:grid-cols-[minmax(0,1fr)_auto]">
-          <p className="max-w-[52rem] text-[clamp(1.35rem,2.1vw,2.1rem)] leading-[1.28] tracking-[-0.012em] text-pretty">
+          <p className="max-w-208 text-[clamp(1.35rem,2.1vw,2.1rem)] leading-[1.28] tracking-[-0.012em] text-pretty">
             Victor Ibironke is a software engineer who builds things for the
             web, with a strong emphasis on simplicity, efficiency and usability.
             This is where he keeps his{" "}

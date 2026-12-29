@@ -4,7 +4,7 @@ import PageIntro from "@/components/page-intro";
 import { PAGES, SITE } from "@/lib/constants";
 import { getProjects } from "@/sanity/queries";
 
-export const revalidate = 43200;
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "Projects",
