@@ -11,7 +11,15 @@ type ChessStats = Partial<
   Record<
     "chess_rapid" | "chess_blitz" | "chess_bullet" | "chess_daily",
     { last?: { rating?: number } }
-  > & { tactics: { highest?: { rating?: number } } }
+  > &
+    Record<
+      | "chess_rapid"
+      | "chess_blitz"
+      | "chess_bullet"
+      | "chess_daily"
+      | "chess960_daily",
+      { record?: { win?: number; draw?: number; loss?: number } }
+    > & { tactics: { highest?: { rating?: number } } }
 >;
 
 type ApiPlayer = { username: string; rating: number; result: string };
@@ -45,12 +53,30 @@ export const getChessRatings = async (): Promise<ChessRating[]> => {
     console.error("[chess] failed to fetch ratings", error);
   }
 
+  const totalGaames =
+    (stats.chess_daily?.record?.win ?? 0) +
+    (stats.chess_daily?.record?.draw ?? 0) +
+    (stats.chess_daily?.record?.loss ?? 0) +
+    (stats.chess960_daily?.record?.win ?? 0) +
+    (stats.chess960_daily?.record?.draw ?? 0) +
+    (stats.chess960_daily?.record?.loss ?? 0) +
+    (stats.chess_rapid?.record?.win ?? 0) +
+    (stats.chess_rapid?.record?.draw ?? 0) +
+    (stats.chess_rapid?.record?.loss ?? 0) +
+    (stats.chess_bullet?.record?.win ?? 0) +
+    (stats.chess_bullet?.record?.draw ?? 0) +
+    (stats.chess_bullet?.record?.loss ?? 0) +
+    (stats.chess_blitz?.record?.win ?? 0) +
+    (stats.chess_blitz?.record?.draw ?? 0) +
+    (stats.chess_blitz?.record?.loss ?? 0);
+
   return [
     { label: "Rapid", rating: stats.chess_rapid?.last?.rating ?? null },
     { label: "Blitz", rating: stats.chess_blitz?.last?.rating ?? null },
     { label: "Bullet", rating: stats.chess_bullet?.last?.rating ?? null },
     { label: "Daily", rating: stats.chess_daily?.last?.rating ?? null },
     { label: "Puzzles", rating: stats.tactics?.highest?.rating ?? null },
+    { label: "Total Games", rating: totalGaames },
   ];
 };
 
